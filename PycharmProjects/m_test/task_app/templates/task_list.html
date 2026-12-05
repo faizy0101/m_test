@@ -1,20 +1,27 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Tasks</title>
-</head>
-<body>
-    <h2>Task List</h2>
-    <a href="{% url 'task_create' %}">Create Task</a>
-    <ul>
-        {% for t in tasks %}
-        <li>
-            <a href="{% url 'task_detail' t.pk %}">{{ t.title }}</a>
-            <a href="{% url 'task_update' t.pk %}">Edit</a>
-            <a href="{% url 'task_delete' t.pk %}">Delete</a>
-        </li>
-        {% endfor %}
-    </ul>
-</body>
-</html>
+{% extends 'base.html' %}
+{% block title %}Tasks{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Tasks</h1>
+    <a class="btn btn-primary" href="{% url 'task_create' %}">Create Task</a>
+</div>
+
+{% if tasks %}
+<ul class="task-list">
+    {% for t in tasks %}
+    <li class="task-item">
+        <a class="task-title" href="{% url 'task_detail' t.pk %}">{{ t.title }}</a>
+        <span class="badge {% if t.completed %}badge-done{% else %}badge-pending{% endif %}">
+            {% if t.completed %}Completed{% else %}Pending{% endif %}
+        </span>
+        <div class="task-actions">
+            <a class="btn btn-sm" href="{% url 'task_update' t.pk %}">Edit</a>
+            <a class="btn btn-sm btn-danger" href="{% url 'task_delete' t.pk %}">Delete</a>
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="empty">No tasks yet. Create your first task to get started.</p>
+{% endif %}
+{% endblock %}

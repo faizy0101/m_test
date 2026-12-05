@@ -1,16 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Task Form</title>
-</head>
-<body>
-    <h2>Task Form</h2>
-    <form method="post">
+{% extends 'base.html' %}
+{% block title %}Task Form{% endblock %}
+{% block content %}
+<div class="card narrow">
+    <h1>Task</h1>
+    <form method="post" class="form">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit">Save</button>
+        <div class="actions">
+            <button class="btn btn-primary" type="submit">Save</button>
+            <a class="btn btn-link" href="{% url 'task_list' %}">Back</a>
+        </div>
     </form>
-    <a href="{% url 'task_list' %}">Back</a>
-</body>
-</html>
+</div>
+{% endblock %}
